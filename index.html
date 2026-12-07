@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CRYPTOWAVE - Cryptography</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- WELCOME PAGE -->
+    <section id="welcome-page" class="page">
+
+        <div class="welcome-content">
+
+            <h1>Welcome to Cryptography</h1>
+
+            <p>
+                Explore different cryptographic algorithms
+                and learn how messages can be encrypted
+                and decrypted.
+            </p>
+
+            <button onclick="showAlgorithms()">
+                Get Started
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- ALGORITHM SELECTION PAGE -->
+    <section id="algorithm-page" class="page hidden">
+
+        <header>
+            <h2>CRYPTOWAVE</h2>
+            <p>Select an algorithm to get started.</p>
+        </header>
+
+        <div class="algorithm-container">
+
+            <div class="algorithm-card">
+                <h3>Caesar Cipher</h3>
+
+                <p>
+                    A substitution technique that shifts
+                    each letter by a fixed number of positions.
+                </p>
+
+                <button onclick="openAlgorithm('caesar')">
+                    Select
+                </button>
+            </div>
+
+
+            <div class="algorithm-card">
+                <h3>Vigenère Cipher</h3>
+
+                <p>
+                    An encryption technique that uses
+                    a keyword to encrypt messages.
+                </p>
+
+                <button onclick="openAlgorithm('vigenere')">
+                    Select
+                </button>
+            </div>
+
+
+            <div class="algorithm-card">
+                <h3>Vernam Cipher</h3>
+
+                <p>
+                    An encryption method that combines
+                    a message with a secret key.
+                </p>
+
+                <button onclick="openAlgorithm('vernam')">
+                    Select
+                </button>
+            </div>
+
+
+            <div class="algorithm-card">
+                <h3>Double Transposition</h3>
+
+                <p>
+                    A technique that rearranges message
+                    characters using two keys.
+                </p>
+
+                <button onclick="openAlgorithm('transposition')">
+                    Select
+                </button>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ENCRYPTION WORKSPACE -->
+    <section id="workspace-page" class="page hidden">
+
+        <header>
+            <h2>CRYPTOWAVE</h2>
+
+            <p id="selected-algorithm">
+                Encryption Workspace
+            </p>
+        </header>
+
+        <div class="workspace-container">
+
+            <button onclick="backToAlgorithms()" class="back-button">
+                ← Back to Algorithms
+            </button>
+
+            <h3 id="workspace-title">
+                Encryption and Decryption
+            </h3>
+
+            <label for="message">
+                Enter your message
+            </label>
+
+            <textarea
+                id="message"
+                placeholder="Type your message here..."
+            ></textarea>
+
+
+            <div id="key-container">
+
+    <label for="key">
+        Enter your key
+    </label>
+
+    <input
+        type="text"
+        id="key"
+        placeholder="Enter your encryption key"
+    >
+
+    <div id="second-key-container" class="hidden">
+
+        <label for="key2">
+            Enter your second key
+        </label>
+
+        <input
+            type="text"
+            id="key2"
+            placeholder="Enter your second encryption key"
+        >
+
+    </div>
+
+ </div>
+
+
+            <div class="action-buttons">
+
+                <button onclick="encryptMessage()">
+                    Encrypt
+                </button>
+
+                <button onclick="decryptMessage()">
+                    Decrypt
+                </button>
+
+            </div>
+
+
+            <label for="result">
+                Result
+            </label>
+
+            <textarea
+                id="result"
+                placeholder="Your result will appear here..."
+                readonly
+            ></textarea>
+
+        </div>
+
+    </section>
+
+
+    <!-- JAVASCRIPT FILES -->
+    <script src="algorithms/caesar.js"></script>
+    <script src="algorithms/vigenere.js"></script>
+    <script src="algorithms/vernam.js"></script>
+    <script src="algorithms/transposition.js"></script>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
